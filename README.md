@@ -1,2 +1,50 @@
-# kaffeeladen-analyse
-Geschäftsprozess- und Verkaufsanalyse für einen fiktiven Kaffee-Onlineshop (BPMN, SQL, Dashboard)
+# ☕ Kaffeeladen-Analyse
+
+Geschäftsprozess- und Verkaufsanalyse für einen fiktiven Kaffee-Onlineshop.
+Portfolio-Projekt im Rahmen meines Studiums der Wirtschaftsinformatik.
+
+## Firmenprofil
+
+Die **Kaffeeladen GmbH** ist ein kleiner Online-Shop aus Stuttgart, der
+Kaffeebohnen und Zubehör verkauft.
+
+- **Mitarbeiter:** 3 (Geschäftsführung, Vertrieb, Buchhaltung)
+- **Kunden:** ca. 200
+- **Produkte:** Kaffeebohnen, gemahlener Kaffee, Zubehör (Mühlen, Filter, Tassen)
+
+## Ausgangsproblem
+
+Rechnungen werden bisher in Excel verwaltet. Offene Zahlungen werden oft
+zu spät bemerkt, Mahnungen werden unregelmäßig verschickt, und es gibt
+keinen Überblick über Umsatz und Top-Produkte.
+
+## Projektziel
+
+1. Den Bestell- und Rechnungsprozess mit **BPMN** modellieren (Ist- und Soll-Prozess)
+2. Eine relationale **Datenbank (SQLite)** für Kunden, Produkte, Rechnungen und Zahlungen entwerfen
+3. Mit **SQL** typische Geschäftsfragen beantworten (z. B. offene Posten, Umsatz pro Monat)
+4. Die Ergebnisse in einem einfachen **Dashboard** darstellen
+
+## Projektstruktur
+
+| Ordner  | Inhalt                                     |
+|---------|--------------------------------------------|
+| `docs/` | BPMN-Diagramme und ER-Modell               |
+| `sql/`  | SQL-Skripte (Tabellen und Abfragen)        |
+| `data/` | SQLite-Datenbank                           |
+
+## Technologien
+
+draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
+
+## Projektstatus
+
+- [x] Projektstruktur und Firmenprofil
+- [ ] BPMN: Ist-Prozess
+- [ ] BPMN: Soll-Prozess
+- [ ] ER-Modell und Datenbank
+- [ ] SQL-Analysen
+- [ ] Dashboard
+
+---
+*Hinweis: Die Kaffeeladen GmbH ist ein fiktives Unternehmen. Alle Daten sind erfunden.*

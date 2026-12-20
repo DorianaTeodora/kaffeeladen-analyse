@@ -25,6 +25,10 @@ keinen Überblick über Umsatz und Top-Produkte.
 3. Mit **SQL** typische Geschäftsfragen beantworten (z. B. offene Posten, Umsatz pro Monat)
 4. Die Ergebnisse in einem einfachen **Dashboard** darstellen
 
+## Soll-Prozess (BPMN)
+
+![Soll-Prozess](docs/soll-prozess.png)
+
 ## Projektstruktur
 
 | Ordner  | Inhalt                                     |
@@ -41,7 +45,7 @@ draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
 
 - [x] Projektstruktur und Firmenprofil
 - [ ] BPMN: Ist-Prozess
-- [ ] BPMN: Soll-Prozess
+- [x] BPMN: Soll-Prozess
 - [ ] ER-Modell und Datenbank
 - [ ] SQL-Analysen
 - [ ] Dashboard

@@ -29,6 +29,18 @@ keinen Überblick über Umsatz und Top-Produkte.
 
 ![Soll-Prozess](docs/soll-prozess.png)
 
+**Problem im Ist-Zustand:** Rechnungen wurden in Excel verwaltet, und niemand
+hat systematisch geprüft, ob Kunden fristgerecht bezahlen. Offene Forderungen
+wurden oft zu spät oder gar nicht bemerkt.
+
+**Lösung im Soll-Prozess:** Die Buchhaltung prüft jede Zahlung nach Ablauf der
+Zahlungsfrist. Bei Zahlungsverzug wird eine Mahnung verschickt und eine weitere
+Frist von 14 Tagen gesetzt. Bleibt die Zahlung weiterhin aus, entscheidet die
+Geschäftsführung über die Beauftragung eines Inkassounternehmens.
+Dadurch ist klar geregelt, **wer wann was** tun muss, und offene Posten
+gehen nicht mehr verloren.
+
+
 ## Projektstruktur
 
 | Ordner  | Inhalt                                     |

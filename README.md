@@ -56,8 +56,7 @@ draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
 ## Projektstatus
 
 - [x] Projektstruktur und Firmenprofil
-- [ ] BPMN: Ist-Prozess
-- [x] BPMN: Soll-Prozess
+- [x] BPMN: Soll-Prozess mit Swimlanes
 - [ ] ER-Modell und Datenbank
 - [ ] SQL-Analysen
 - [ ] Dashboard

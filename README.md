@@ -40,6 +40,14 @@ Geschäftsführung über die Beauftragung eines Inkassounternehmens.
 Dadurch ist klar geregelt, **wer wann was** tun muss, und offene Posten
 gehen nicht mehr verloren.
 
+## ER-Modell
+
+![ER-Modell](docs/er-modell.png)
+
+Die Datenbank besteht aus drei Tabellen: **Kunden**, **Rechnungen** und
+**Zahlungen**. Ein Kunde kann mehrere Rechnungen haben, und eine Rechnung
+kann in mehreren Teilzahlungen beglichen werden (jeweils 1:n-Beziehung).
+Das Feld `mahnung_datum` bildet den Mahnprozess aus dem BPMN-Modell ab.
 
 ## Projektstruktur
 

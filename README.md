@@ -49,6 +49,14 @@ Die Datenbank besteht aus drei Tabellen: **Kunden**, **Rechnungen** und
 kann in mehreren Teilzahlungen beglichen werden (jeweils 1:n-Beziehung).
 Das Feld `mahnung_datum` bildet den Mahnprozess aus dem BPMN-Modell ab.
 
+## Datenbank (SQLite)
+
+Die Datenbank wird mit dem Skript [`sql/01_create_tables.sql`](sql/01_create_tables.sql)
+erstellt. Primär- und Fremdschlüssel sowie Prüfregeln (`NOT NULL`, `CHECK`, `UNIQUE`)
+sichern die Datenqualität.
+
+![Datenbankstruktur](docs/db-struktur.png)
+
 ## Projektstruktur
 
 | Ordner  | Inhalt                                     |
@@ -65,7 +73,7 @@ draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
 
 - [x] Projektstruktur und Firmenprofil
 - [x] BPMN: Soll-Prozess mit Swimlanes
-- [ ] ER-Modell und Datenbank
+- [x] ER-Modell und Datenbank
 - [ ] SQL-Analysen
 - [ ] Dashboard
 

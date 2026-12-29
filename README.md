@@ -57,6 +57,20 @@ sichern die Datenqualität.
 
 ![Datenbankstruktur](docs/db-struktur.png)
 
+## Testdaten und Datenqualität
+
+Die fiktiven Testdaten werden mit [`sql/02_insert_data.sql`](sql/02_insert_data.sql)
+geladen: 8 Kunden, 12 Rechnungen und 10 Zahlungen. Die Daten bilden alle Fälle
+aus dem BPMN-Modell ab, z. B. pünktliche Zahlung, Teilzahlung, Zahlung nach
+Mahnung und offene Posten.
+
+Die Datenbank schützt sich selbst vor fehlerhaften Eingaben:
+
+- **Fremdschlüssel:** Eine Rechnung für einen nicht existierenden Kunden wird abgelehnt.
+- **CHECK-Regel:** Negative oder leere Beträge werden abgelehnt.
+
+![Test Fremdschlüssel](docs/test-fremdschluessel.png)
+
 ## Projektstruktur
 
 | Ordner  | Inhalt                                     |

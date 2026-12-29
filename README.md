@@ -71,6 +71,35 @@ Die Datenbank schützt sich selbst vor fehlerhaften Eingaben:
 
 ![Test Fremdschlüssel](docs/test-fremdschluessel.png)
 
+## SQL-Analysen
+
+Alle Abfragen befinden sich in [`sql/03_analysen.sql`](sql/03_analysen.sql).
+Stichtag der Analyse: **20.12.2026**.
+
+### 1. Umsatz pro Monat
+![Umsatz pro Monat](docs/analyse-umsatz-pro-monat.png)
+
+November ist mit 500,30 € der umsatzstärkste Monat. Der Dezember ist noch
+nicht abgeschlossen und daher nur eingeschränkt vergleichbar.
+
+### 2. Offene Posten
+![Offene Posten](docs/analyse-offene-posten.png)
+
+Vier Rechnungen sind offen, insgesamt **435,30 €**. Wichtig: Mit einem
+`LEFT JOIN` werden auch Rechnungen ohne jede Zahlung gefunden.
+
+### 3. Vergessene Mahnungen
+![Vergessene Mahnungen](docs/analyse-vergessene-mahnungen.png)
+
+Rechnung 110 ist seit dem 17.12.2026 überfällig, aber es wurde keine Mahnung
+verschickt. Genau dieses Problem aus dem Ist-Zustand wird hier automatisch erkannt.
+
+### 4. Kandidaten für Inkasso
+![Inkasso](docs/analyse-inkasso.png)
+
+Rechnung 105 (150,00 €) ist trotz Mahnung unbezahlt. Gemäß Soll-Prozess
+entscheidet die Geschäftsführung über die Beauftragung eines Inkassounternehmens.
+
 ## Projektstruktur
 
 | Ordner  | Inhalt                                     |
@@ -88,7 +117,7 @@ draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
 - [x] Projektstruktur und Firmenprofil
 - [x] BPMN: Soll-Prozess mit Swimlanes
 - [x] ER-Modell und Datenbank
-- [ ] SQL-Analysen
+- [x] SQL-Analysen
 - [ ] Dashboard
 
 ---

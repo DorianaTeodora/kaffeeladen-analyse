@@ -3,6 +3,9 @@
 Geschäftsprozess- und Verkaufsanalyse für einen fiktiven Kaffee-Onlineshop.
 Portfolio-Projekt im Rahmen meines Studiums der Wirtschaftsinformatik.
 
+**Kurz gesagt:** Vom Geschäftsproblem über das Prozessmodell (BPMN) und das
+Datenmodell (ER) bis zur SQL-Datenbank mit Analysen und Dashboard.
+
 ## Firmenprofil
 
 Die **Kaffeeladen GmbH** ist ein kleiner Online-Shop aus Stuttgart, der
@@ -16,13 +19,13 @@ Kaffeebohnen und Zubehör verkauft.
 
 Rechnungen werden bisher in Excel verwaltet. Offene Zahlungen werden oft
 zu spät bemerkt, Mahnungen werden unregelmäßig verschickt, und es gibt
-keinen Überblick über Umsatz und Top-Produkte.
+keinen Überblick über Umsatz und offene Posten.
 
 ## Projektziel
 
-1. Den Bestell- und Rechnungsprozess mit **BPMN** modellieren (Ist- und Soll-Prozess)
-2. Eine relationale **Datenbank (SQLite)** für Kunden, Produkte, Rechnungen und Zahlungen entwerfen
-3. Mit **SQL** typische Geschäftsfragen beantworten (z. B. offene Posten, Umsatz pro Monat)
+1. Den Rechnungs- und Mahnprozess mit **BPMN** modellieren
+2. Eine relationale **Datenbank (SQLite)** für Kunden, Rechnungen und Zahlungen entwerfen
+3. Mit **SQL** typische Geschäftsfragen beantworten
 4. Die Ergebnisse in einem einfachen **Dashboard** darstellen
 
 ## Soll-Prozess (BPMN)
@@ -37,8 +40,7 @@ wurden oft zu spät oder gar nicht bemerkt.
 Zahlungsfrist. Bei Zahlungsverzug wird eine Mahnung verschickt und eine weitere
 Frist von 14 Tagen gesetzt. Bleibt die Zahlung weiterhin aus, entscheidet die
 Geschäftsführung über die Beauftragung eines Inkassounternehmens.
-Dadurch ist klar geregelt, **wer wann was** tun muss, und offene Posten
-gehen nicht mehr verloren.
+Dadurch ist klar geregelt, **wer wann was** tun muss.
 
 ## ER-Modell
 
@@ -51,9 +53,9 @@ Das Feld `mahnung_datum` bildet den Mahnprozess aus dem BPMN-Modell ab.
 
 ## Datenbank (SQLite)
 
-Die Datenbank wird mit dem Skript [`sql/01_create_tables.sql`](sql/01_create_tables.sql)
-erstellt. Primär- und Fremdschlüssel sowie Prüfregeln (`NOT NULL`, `CHECK`, `UNIQUE`)
-sichern die Datenqualität.
+Die Datenbank wird mit [`sql/01_create_tables.sql`](sql/01_create_tables.sql)
+erstellt. Primär- und Fremdschlüssel sowie Prüfregeln (`NOT NULL`, `CHECK`,
+`UNIQUE`) sichern die Datenqualität.
 
 ![Datenbankstruktur](docs/db-struktur.png)
 
@@ -61,8 +63,8 @@ sichern die Datenqualität.
 
 Die fiktiven Testdaten werden mit [`sql/02_insert_data.sql`](sql/02_insert_data.sql)
 geladen: 8 Kunden, 12 Rechnungen und 10 Zahlungen. Die Daten bilden alle Fälle
-aus dem BPMN-Modell ab, z. B. pünktliche Zahlung, Teilzahlung, Zahlung nach
-Mahnung und offene Posten.
+aus dem BPMN-Modell ab: pünktliche Zahlung, Teilzahlung, Zahlung nach Mahnung
+und offene Posten.
 
 Die Datenbank schützt sich selbst vor fehlerhaften Eingaben:
 
@@ -85,8 +87,8 @@ nicht abgeschlossen und daher nur eingeschränkt vergleichbar.
 ### 2. Offene Posten
 ![Offene Posten](docs/analyse-offene-posten.png)
 
-Vier Rechnungen sind offen, insgesamt **435,30 €**. Wichtig: Mit einem
-`LEFT JOIN` werden auch Rechnungen ohne jede Zahlung gefunden.
+Vier Rechnungen sind offen, insgesamt **435,30 €**. Mit einem `LEFT JOIN`
+werden auch Rechnungen ohne jede Zahlung gefunden.
 
 ### 3. Vergessene Mahnungen
 ![Vergessene Mahnungen](docs/analyse-vergessene-mahnungen.png)
@@ -100,25 +102,52 @@ verschickt. Genau dieses Problem aus dem Ist-Zustand wird hier automatisch erkan
 Rechnung 105 (150,00 €) ist trotz Mahnung unbezahlt. Gemäß Soll-Prozess
 entscheidet die Geschäftsführung über die Beauftragung eines Inkassounternehmens.
 
+## Dashboard
+
+| Umsatz pro Monat | Bezahlt vs. offen |
+|---|---|
+| ![Umsatz](docs/dashboard-umsatz-pro-monat.png) | ![Bezahlt vs. offen](docs/dashboard-bezahlt-offen.png) |
+
+Von 1.001,20 € Rechnungsbetrag sind rund **43 % (435,30 €) noch nicht bezahlt**.
+Für ein kleines Unternehmen ist das ein Risiko für die Liquidität.
+
+## Fazit und Empfehlungen
+
+1. **Mahnwesen konsequent umsetzen:** Die Abfrage „Vergessene Mahnungen“ sollte
+   wöchentlich laufen, damit keine überfällige Rechnung übersehen wird.
+2. **Rechnung 105 an die Geschäftsführung übergeben:** Entscheidung über Inkasso.
+3. **Excel ablösen:** Eine Datenbank mit Prüfregeln verhindert fehlerhafte Daten
+   und macht Auswertungen auf Knopfdruck möglich.
+
 ## Projektstruktur
 
-| Ordner  | Inhalt                                     |
-|---------|--------------------------------------------|
-| `docs/` | BPMN-Diagramme und ER-Modell               |
-| `sql/`  | SQL-Skripte (Tabellen und Abfragen)        |
-| `data/` | SQLite-Datenbank                           |
+| Ordner  | Inhalt                                          |
+|---------|-------------------------------------------------|
+| `docs/` | BPMN-Diagramm, ER-Modell, Screenshots, Dashboard |
+| `sql/`  | SQL-Skripte (Tabellen, Testdaten, Analysen)     |
+| `data/` | SQLite-Datenbank (`kaffeeladen.db`)             |
 
 ## Technologien
 
-draw.io (BPMN, ER-Modell) · SQLite · SQL · Git/GitHub
+draw.io (BPMN, ER-Modell) · SQLite · DB Browser for SQLite · SQL · Git/GitHub
+
+## Was ich gelernt habe
+
+- Geschäftsprozesse mit BPMN modellieren (inkl. Swimlanes und Timer-Ereignissen)
+- Datenmodellierung mit ER-Diagrammen, Primär- und Fremdschlüsseln
+- SQL: `JOIN`, `LEFT JOIN`, `GROUP BY`, `HAVING`, Unterabfragen
+- Datenqualität durch Regeln direkt in der Datenbank sichern
+- Ergebnisse für Nicht-Techniker verständlich darstellen
 
 ## Projektstatus
 
 - [x] Projektstruktur und Firmenprofil
 - [x] BPMN: Soll-Prozess mit Swimlanes
-- [x] ER-Modell und Datenbank
+- [x] ER-Modell
+- [x] Datenbank (SQLite)
+- [x] Testdaten
 - [x] SQL-Analysen
-- [ ] Dashboard
+- [x] Dashboard
 
 ---
 *Hinweis: Die Kaffeeladen GmbH ist ein fiktives Unternehmen. Alle Daten sind erfunden.*
